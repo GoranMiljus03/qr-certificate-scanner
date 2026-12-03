@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>AIMCS QR — testovi</title>
+<link rel="icon" href="../extension/icons/ikona48.png">
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #222; max-width: 1000px; }
+  h1 { font-size: 20px; }
+  h2.ok { color: #1f7a3a; } h2.pao { color: #b3261e; }
+  h3 { margin: 18px 0 6px; font-size: 15px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .t { padding: 3px 0; font-size: 14px; }
+  .t.ok { color: #1f7a3a; } .t.pao { color: #b3261e; font-weight: 600; }
+  pre { background: #fff4f4; border: 1px solid #f0c0c0; padding: 8px; white-space: pre-wrap; font-weight: normal; }
+  #pesak { position: absolute; left: -10000px; top: 0; width: 800px; }
+</style>
+</head>
+<body>
+<h1>AIMCS QR — automatski testovi</h1>
+<p>Stranica pokreće sve testove (parser, popunjavanje forme, USB skener, čitanje QR slike preko jsQR) direktno u Chrome-u. Nije potreban Node.js ni internet.</p>
+<div id="rezultati">Pokrećem testove…</div>
+<div id="pesak"></div>
+
+<!-- Isti fajlovi koje koristi ekstenzija -->
+<script src="../extension/lib/jsQR.js"></script>
+<script src="../extension/core/util.js"></script>
+<script src="../extension/core/qr-parser.js"></script>
+<script src="../extension/core/form-filler.js"></script>
+<script src="../extension/core/ui.js"></script>
+<script src="../extension/core/kamera.js"></script>
+<script src="../extension/core/dijagnostika.js"></script>
+<script src="../extension/forms/klanje.js"></script>
+<!-- samo za testove: generisanje QR slika -->
+<script src="../demo/lib/qrcode-generator.js"></script>
+
+<script src="mini-test.js"></script>
+<script src="test-parser.js"></script>
+<script src="test-filler.js"></script>
+<script src="test-kamera.js"></script>
+<script>MiniTest.pokreni();</script>
+</body>
+</html>

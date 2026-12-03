@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "AIMCS QR unos — zdravstveno uverenje",
+  "short_name": "AIMCS QR",
+  "version": "0.1.0",
+  "description": "Čita QR kod sa zdravstvenog uverenja (kamerom) i popunjava AIMCS formu. Podaci se obrađuju samo lokalno.",
+  "icons": {
+    "16": "icons/ikona16.png",
+    "48": "icons/ikona48.png",
+    "128": "icons/ikona128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.vet.minpolj.gov.rs/*",
+        "http://localhost/demo/*",
+        "file:///*/demo/demo-aimcs-*"
+      ],
+      "js": [
+        "lib/jsQR.js",
+        "core/util.js",
+        "core/qr-parser.js",
+        "core/form-filler.js",
+        "core/ui.js",
+        "core/kamera.js",
+        "core/dijagnostika.js",
+        "forms/klanje.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

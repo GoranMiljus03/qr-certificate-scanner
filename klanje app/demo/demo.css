@@ -1,0 +1,142 @@
+/* DEMO stil — namerno "stara PL/SQL" estetika (tabele, Verdana, sivo-plavo), da liči na pravu AIMCS stranicu.
+   UVEĆANO za čitljivost na monitoru: polja i natpisi 19px, veća dugmad, više razmaka, šira forma. */
+body { margin: 0; background: #e9edf1; font-family: Verdana, Arial, sans-serif; font-size: 17px; color: #1a1a1a; }
+
+.demo-traka { background: #ffcc00; color: #3a2a00; padding: 9px 18px; font: 600 15px "Segoe UI", Arial, sans-serif; border-bottom: 1px solid #c9a000; }
+.demo-traka #rezim { float: right; font-weight: normal; }
+.demo-traka a { color: #3a2a00; }
+.traka-dugme { margin-left: 12px; font: 600 15px "Segoe UI", Arial, sans-serif; padding: 4px 14px; border: 1px solid #8a6d00;
+  background: #fff6cc; color: #3a2a00; border-radius: 5px; cursor: pointer; }
+.traka-dugme:hover { background: #fff; }
+
+.aplikacija { padding: 16px 20px; }
+.aimcs { max-width: 1600px; background: #fff; border: 1px solid #8fa4b8; }
+
+.aimcs-zaglavlje { background: #1c3f66; color: #fff; }
+.aimcs-zaglavlje .logo { font: bold 30px Georgia, serif; padding: 14px 22px; letter-spacing: 3px; width: 130px; background: #14304f; }
+.aimcs-zaglavlje .naslov-sistema { padding: 12px 18px; font-size: 20px; font-weight: bold; line-height: 1.35; }
+.aimcs-zaglavlje .naslov-sistema small { font-weight: normal; color: #c6d6e8; font-size: 16px; }
+.aimcs-zaglavlje .korisnik { text-align: right; padding: 12px 18px; font-size: 15px; line-height: 1.5; }
+.aimcs-zaglavlje a { color: #ffe082; }
+
+.meni { width: 260px; background: #dfe7ef; border-right: 1px solid #b2c2d2; padding: 0 0 16px; }
+.meni-naslov { background: #456a91; color: #fff; font-weight: bold; padding: 10px 16px; font-size: 18px; }
+.meni a { display: block; padding: 10px 16px; color: #12355b; text-decoration: none; border-bottom: 1px solid #ccd8e4; font-size: 16px; }
+.meni a.aktivno { background: #fff; font-weight: bold; border-left: 5px solid #2e7d32; }
+.meni a.uskoro { color: #8b98a6; }
+.meni-napomena { font-size: 13px; color: #6c7a89; padding: 10px 16px; }
+
+.sadrzaj { padding: 16px 24px 24px; }
+.putanja { font-size: 15px; color: #4a5d70; margin-bottom: 16px; }
+
+/* ---------- forma ---------- */
+table.forma { width: 100%; border: 1px solid #8fa4b8; background: #f7f9fb; border-collapse: separate; }
+table.forma td { padding: 10px 12px; }                  /* razmak između redova i polja */
+.naslov-forme { background: #456a91; color: #fff; font-weight: bold; font-size: 22px; padding: 12px 16px !important; letter-spacing: .5px; }
+.odeljak { background: #dfe7ef; font-weight: bold; font-size: 18px; color: #1c3f66; border-top: 1px solid #b2c2d2; padding: 10px 16px !important; }
+td.lbl { text-align: right; white-space: nowrap; color: #233; padding-right: 10px; font-size: 19px; }
+.obavezno { color: #c00; }
+table.forma input[type=text] {
+  font: 19px Verdana, Arial, sans-serif; border: 1px solid #7f9db9; padding: 8px 10px; background: #fff;
+  width: 100%; min-width: 230px; box-sizing: border-box; border-radius: 2px;
+}
+table.forma input[type=text]:focus { outline: 2px solid #4a90d9; outline-offset: 0; border-color: #4a90d9; }
+table.forma input.rucno { background: #f0f0f0; }
+table.forma input.rucno:focus { background: #fff; }
+table.forma label { font-size: 19px; cursor: pointer; white-space: nowrap; }
+table.forma input[type=radio] { width: 22px; height: 22px; vertical-align: -4px; margin: 0 6px 0 0; cursor: pointer; }
+.dugmad { text-align: center; padding: 22px 12px 18px !important; border-top: 1px solid #b2c2d2; }
+.aimcs-dugme { font: bold 19px Verdana, Arial, sans-serif; padding: 12px 38px; min-height: 50px; background: #e4e9ee;
+  border: 1px solid #5d7a99; color: #12355b; cursor: pointer; border-radius: 3px; margin: 0 6px; }
+.aimcs-dugme:hover { background: #d5dee7; }
+.aimcs-dugme:disabled { opacity: .6; cursor: wait; }
+.aimcs-dugme.sivo { color: #555; border-color: #999; }
+/* Zeleno dugme "Skeniraj QR kod" ubacuje ekstenzija (sa sopstvenim, sitnim stilom) — ovde ga samo uvećavamo. */
+.dugmad #aimcs-qr-dugme { font-size: 19px !important; line-height: 24px !important; padding: 12px 28px !important;
+  height: 50px !important; box-sizing: border-box !important; margin: 0 6px !important; border-radius: 3px !important;
+  vertical-align: middle !important; }
+.dugmad .aimcs-dugme { height: 50px; vertical-align: middle; }
+.legenda { font-size: 15px; color: #4a5d70; margin: 12px 0; }
+
+/* ---------- istorija skeniranja (demo baza) ---------- */
+table.istorija { margin-top: 28px; }
+.istorija .naslov-forme { position: relative; }
+.istorija-desno { float: right; font-weight: normal; font-size: 15px; letter-spacing: 0; }
+.istorija-desno .aimcs-dugme { padding: 5px 18px; min-height: 0; margin-left: 12px; font-size: 16px; }
+.istorija-status { color: #dce7f2; }
+.istorija-status.greska { color: #ffd2cc; font-weight: bold; }
+table.forma td .istorija-tabela td, table.forma td .istorija-tabela th { padding: 9px 10px; }
+.istorija-tabela { font-size: 15px; border-collapse: collapse; }
+.istorija-tabela th { background: #dfe7ef; color: #1c3f66; text-align: left; border-bottom: 1px solid #b2c2d2; white-space: nowrap; }
+.istorija-tabela td { border-bottom: 1px solid #e3e8ee; background: #fff; vertical-align: top; }
+.istorija-tabela tr:nth-child(even) td { background: #f7f9fb; }
+.istorija-tabela td.br { color: #6c7a89; text-align: right; }
+.istorija-tabela td.isteklo { color: #b3261e; font-weight: bold; }
+.istorija-tabela tr.nov td { background: #e3f6e8 !important; animation: istorija-nov 3s ease-out; }
+@keyframes istorija-nov { from { background: #a5dfb4; } }
+.istorija-prazno { text-align: center; color: #6c7a89; padding: 18px !important; }
+.istorija-prazno.greska { color: #b3261e; text-align: left; }
+.rucno-primer { background: #f0f0f0; border: 1px solid #ccc; padding: 0 6px; }
+
+/* ---------- obaveštenje (panel za prezentaciju) ---------- */
+.ob-pozadina { position: fixed; inset: 0; background: rgba(15,30,45,.5); display: flex; align-items: center; justify-content: center;
+  z-index: 900; padding: 20px; animation: ob-pojava .18s ease-out; }
+.ob-pozadina[hidden] { display: none; }
+@keyframes ob-pojava { from { opacity: 0; } to { opacity: 1; } }
+.obavestenje { background: #fff; width: min(1200px, 100%); max-height: calc(100vh - 40px); display: flex; flex-direction: column;
+  border-radius: 12px; box-shadow: 0 14px 44px rgba(0,0,0,.35); font: 17px "Segoe UI", Arial, sans-serif; color: #1d2733; overflow: hidden; }
+.ob-zaglavlje { display: flex; align-items: center; justify-content: space-between; background: #2e7d32; color: #fff; padding: 16px 24px; }
+.ob-zaglavlje h2 { margin: 0; font-size: 23px; font-weight: 600; }
+.ob-x { background: transparent; border: 0; color: #fff; font-size: 34px; line-height: 1; cursor: pointer; padding: 0 6px; }
+.ob-telo { padding: 18px 24px 10px; overflow: auto; }
+.ob-uvod { margin: 0 0 8px; font-size: 18px; line-height: 1.5; }
+.ob-kolone { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+@media (max-width: 900px) { .ob-kolone { grid-template-columns: 1fr; } }
+.obavestenje h3 { margin: 18px 0 8px; font-size: 19px; color: #1f4e79; }
+.obavestenje p { margin: 4px 0 10px; line-height: 1.45; }
+.ob-podnozje { display: flex; align-items: center; gap: 18px; padding: 14px 24px; border-top: 1px solid #e3e8ee; background: #f6f8fa; flex-wrap: wrap; }
+.ob-podnozje .p-dugme { margin-left: auto; padding: 11px 32px; }
+.ob-kvacica { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 17px; }
+.ob-kvacica input { width: 22px; height: 22px; margin: 0; cursor: pointer; }
+.sitno { font-size: 14.5px; color: #5b6775; }
+.primeri { display: flex; flex-direction: column; gap: 6px; }
+.primeri button { text-align: left; font: 16.5px "Segoe UI", Arial, sans-serif; padding: 10px 14px; border: 1px solid #c5d0db; background: #f6f9fc; border-radius: 7px; cursor: pointer; }
+.primeri button:hover { background: #e8f0f8; }
+.primeri button.izabran { border-color: #2e7d32; background: #e3f6e8; }
+.qr-prikaz { display: flex; gap: 14px; align-items: center; margin: 12px 0; min-height: 10px; }
+.qr-prikaz img { display: block; border: 1px solid #ddd; width: 210px; height: auto; image-rendering: pixelated; }
+textarea#qr-tekst { width: 100%; box-sizing: border-box; font: 15px Consolas, monospace; border: 1px solid #b9c3cf; border-radius: 7px; padding: 10px; line-height: 1.4; }
+.p-red { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.p-dugme { border: 1px solid #1f4e79; background: #1f4e79; color: #fff; padding: 10px 18px; border-radius: 7px; cursor: pointer; font: 17px "Segoe UI", Arial, sans-serif; }
+.p-dugme.sporedno { background: #fff; color: #1f4e79; }
+.p-poruka { margin-top: 10px; font-size: 16px; }
+.p-poruka.greska { color: #b3261e; } .p-poruka.ok { color: #1b6b34; }
+
+/* ---------- dijalog posle SNIMI ---------- */
+.snimi-dijalog { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.snimi-dijalog[hidden] { display: none; }
+.snimi-prozor { background: #fff; padding: 22px 28px; border-radius: 10px; width: min(720px, 92vw); font: 17px "Segoe UI", Arial, sans-serif; }
+.snimi-prozor h3 { font-size: 22px; margin: 0 0 12px; }
+.snimi-prozor pre { background: #f3f6f9; padding: 14px; font-size: 16px; max-height: 50vh; overflow: auto; }
+.snimi-prozor pre:empty { display: none; }
+.snimi-ok { color: #1b6b34; font-weight: 600; }
+.snimi-greska { color: #b3261e; font-weight: 600; }
+.snimi-upozorenje { background: #fff4dc; color: #8a5a00; padding: 9px 12px; border-radius: 5px; margin: 8px 0; }
+
+/* ---------- prozori ekstenzije (kamera, izveštaj, snimak polja) ----------
+   Oni su u Shadow DOM-u sa sopstvenim sitnim stilom; na demo stranici ih srazmerno uvećavamo,
+   ali samo koliko visina ekrana dozvoljava (inače bi prozor kamere izašao iznad ivice ekrana). */
+/* Prozor kamere je prirodno visok ~800px → uvećanje z staje ako je visina prozora browsera ≥ 800·z + 20. */
+@media (min-height: 900px)  { #aimcs-qr-kamera, #aimcs-qr-izvestaj, #aimcs-qr-dijagnostika { zoom: 1.1; } }
+@media (min-height: 980px)  { #aimcs-qr-kamera, #aimcs-qr-izvestaj, #aimcs-qr-dijagnostika { zoom: 1.2; } }
+@media (min-height: 1060px) { #aimcs-qr-kamera, #aimcs-qr-izvestaj, #aimcs-qr-dijagnostika { zoom: 1.3; } }
+
+#stampa { display: none; }
+@media print {
+  body { background: #fff; }
+  .demo-traka, .aplikacija, .snimi-dijalog, .ob-pozadina, [data-aimcs-qr-ui] { display: none !important; }
+  #stampa { display: block; font-family: "Segoe UI", Arial, sans-serif; }
+  .stampa-primer { display: inline-block; width: 45%; margin: 0 2% 24px; vertical-align: top; page-break-inside: avoid; text-align: center; }
+  .stampa-primer img { width: 6cm; height: 6cm; image-rendering: pixelated; }
+  .stampa-primer p { font-size: 10pt; margin: 4px 0; }
+}

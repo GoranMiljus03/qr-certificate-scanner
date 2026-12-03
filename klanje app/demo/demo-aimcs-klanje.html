@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>DEMO — AIMCS: Klanje životinja (QR unos)</title>
+<link rel="stylesheet" href="demo.css">
+<link rel="icon" href="../extension/icons/ikona48.png">
+</head>
+<body>
+
+<div class="demo-traka">
+  DEMO — simulacija AIMCS forme za prezentaciju. Nije povezano sa pravim AIMCS-om; snimljeno se čuva samo u lokalnoj demo bazi.
+  <button type="button" class="traka-dugme" onclick="demoOtvoriObavestenje()" title="Primeri QR kodova, štampa, lepljenje teksta">📋 Panel za prezentaciju</button>
+  <span id="rezim"></span>
+</div>
+
+<div class="aplikacija">
+  <!-- ======================= SIMULACIJA AIMCS STRANICE ======================= -->
+  <div class="aimcs">
+    <table class="aimcs-zaglavlje" width="100%" cellspacing="0" cellpadding="0">
+      <tr>
+        <td class="logo">AIMCS</td>
+        <td class="naslov-sistema">Informacioni sistem za identifikaciju i registraciju životinja<br><small>Uprava za veterinu — DEMO okruženje</small></td>
+        <td class="korisnik">Korisnik: <b>DEMO VETERINAR</b><br><a href="#" onclick="return false">Odjava</a></td>
+      </tr>
+    </table>
+
+    <table width="100%" cellspacing="0" cellpadding="0">
+      <tr valign="top">
+        <td class="meni">
+          <div class="meni-naslov">Unos podataka</div>
+          <a href="#" class="aktivno" onclick="return false">Klanje životinja</a>
+          <a href="#" class="uskoro" onclick="return false" title="Plan proširenja — isti QR parser, nov FIELD_MAP">Premeštanje životinja</a>
+          <a href="#" class="uskoro" onclick="return false">Promena vlasnika</a>
+          <a href="#" class="uskoro" onclick="return false">Uginuće životinje</a>
+          <a href="#" class="uskoro" onclick="return false">Prijava na sajam</a>
+          <a href="#" class="uskoro" onclick="return false">Izvoz životinja</a>
+          <a href="#" class="uskoro" onclick="return false">Uvoz životinja</a>
+          <a href="#" class="uskoro" onclick="return false">Prijem na gazdinstvo</a>
+          <a href="#" class="uskoro" onclick="return false">Odjava sa gazdinstva</a>
+          <a href="#" class="uskoro" onclick="return false">Pregled pri klanju</a>
+          <div class="meni-napomena">sivo = plan proširenja</div>
+        </td>
+
+        <td class="sadrzaj">
+          <div class="putanja">Početna &gt; Unos podataka &gt; <b>Klanje životinja</b></div>
+          <form name="KLANJE_FORMA" action="#" method="post" onsubmit="return false">
+            <table class="forma" cellspacing="0" cellpadding="4">
+              <tr><td colspan="4" class="naslov-forme">KLANJE ŽIVOTINJA — UNOS</td></tr>
+
+              <tr><td colspan="4" class="odeljak">Podaci o uverenju i životinji</td></tr>
+              <tr>
+                <td class="lbl">Broj zdravstvenog uverenja <span class="obavezno">*</span></td>
+                <td><input type="text" name="P_BR_UVERENJA" size="22" maxlength="20"></td>
+                <td class="lbl">Broj životinje <span class="obavezno">*</span></td>
+                <td><input type="text" name="P_BR_ZIVOTINJE" size="20" maxlength="14"></td>
+              </tr>
+              <tr>
+                <td class="lbl">ID broj gazdinstva <span class="obavezno">*</span></td>
+                <td><input type="text" name="P_HID" size="22" maxlength="12"></td>
+                <td class="lbl">Izdato od VS</td>
+                <td><input type="text" name="P_IZDATO_OD_VS" size="30" maxlength="80"></td>
+              </tr>
+
+              <tr><td colspan="4" class="odeljak">Vlasnik / držalac</td></tr>
+              <tr>
+                <td class="lbl">Prezime <span class="obavezno">*</span></td>
+                <td><input type="text" name="P_PREZIME" size="22" maxlength="40"></td>
+                <td class="lbl">Ime <span class="obavezno">*</span></td>
+                <td><input type="text" name="P_IME" size="20" maxlength="40"></td>
+              </tr>
+              <tr>
+                <td class="lbl">Ulica/kućni broj</td>
+                <td><input type="text" name="P_ULICA" size="22" maxlength="60" class="rucno"></td>
+                <td class="lbl">Poštanski broj/Mesto</td>
+                <td><input type="text" name="P_MESTO" size="20" maxlength="60" class="rucno"></td>
+              </tr>
+
+              <tr><td colspan="4" class="odeljak">Klanica i klanje</td></tr>
+              <tr>
+                <td class="lbl">ID broj klanice <span class="obavezno">*</span></td>
+                <td><input type="text" name="P_ID_KLANICE" size="22" maxlength="12" class="rucno"></td>
+                <td class="lbl">Naziv klanice</td>
+                <td><input type="text" name="P_NAZIV_KLANICE" size="30" maxlength="80" class="rucno"></td>
+              </tr>
+              <tr>
+                <td class="lbl">Datum dolaska <span class="obavezno">*</span></td>
+                <td><input type="text" name="P_DATUM_DOLASKA" size="12" maxlength="10" placeholder="dd.mm.gggg" class="rucno"></td>
+                <td class="lbl">Datum klanja <span class="obavezno">*</span></td>
+                <td><input type="text" name="P_DATUM_KLANJA" size="12" maxlength="10" placeholder="dd.mm.gggg" class="rucno"></td>
+              </tr>
+              <tr>
+                <td class="lbl">Redovno/Prinudno klanje</td>
+                <td colspan="3">
+                  <label><input type="radio" name="P_VRSTA_KLANJA" value="R" checked> Redovno</label>
+                  &nbsp;&nbsp;
+                  <label><input type="radio" name="P_VRSTA_KLANJA" value="P"> Prinudno</label>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="4" class="dugmad">
+                  <input type="button" name="SNIMI" value="SNIMI" class="aimcs-dugme" onclick="demoSnimi()">
+                  <input type="button" value="ODUSTANI" class="aimcs-dugme sivo" onclick="demoOcisti()">
+                </td>
+              </tr>
+            </table>
+            <p class="legenda"><span class="obavezno">*</span> obavezno polje &nbsp;·&nbsp; <span class="rucno-primer">sivo polje</span> = ne postoji u QR kodu, unosi se ručno</p>
+          </form>
+
+          <!-- ============ ISTORIJA SKENIRANJA (iz lokalne demo baze, preko api/istorija.php) ============ -->
+          <table class="forma istorija" cellspacing="0" cellpadding="4" width="100%">
+            <tr>
+              <td class="naslov-forme">
+                ISTORIJA SKENIRANJA
+                <span class="istorija-desno">
+                  <span id="istorija-status" class="istorija-status"></span>
+                  <input type="button" value="Osveži" class="aimcs-dugme" onclick="demoOsveziIstoriju()">
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:0">
+                <table class="istorija-tabela" cellspacing="0" cellpadding="3" width="100%">
+                  <thead>
+                    <tr>
+                      <th>#</th><th>Snimljeno</th><th>Broj uverenja</th><th>Broj životinje</th><th>Vrsta</th>
+                      <th>ID gazdinstva</th><th>Prezime i ime</th><th>Važi do</th><th>Izdala</th>
+                    </tr>
+                  </thead>
+                  <tbody id="istorija-telo">
+                    <tr><td colspan="9" class="istorija-prazno">Učitavam…</td></tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <p class="legenda">Lokalna demo baza <b>aimcs_qr_demo</b> (XAMPP) — istorija naših test-skeniranja za prezentaciju. <b>Nije AIMCS baza.</b></p>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+<!-- ============ OBAVEŠTENJE / PANEL ZA PREZENTACIJU (nije deo AIMCS-a) ============
+     Prikazuje se pri otvaranju forme, dok korisnik ne štiklira "Ne prikazuj više".
+     Ponovo se otvara dugmetom "📋 Panel za prezentaciju" u žutoj traci. -->
+<div id="obavestenje" class="ob-pozadina" hidden>
+  <div class="obavestenje" role="dialog" aria-modal="true" aria-labelledby="ob-naslov">
+    <div class="ob-zaglavlje">
+      <h2 id="ob-naslov">📷 Novo: popunjavanje forme skeniranjem QR koda</h2>
+      <button type="button" class="ob-x" onclick="demoZatvoriObavestenje()" title="Zatvori (Esc)">×</button>
+    </div>
+
+    <div class="ob-telo">
+      <p class="ob-uvod">Podaci sa zdravstvenog uverenja više ne moraju da se prepisuju. Skenirajte QR kod sa uverenja
+        i polja <b>Broj uverenja, Broj životinje, ID gazdinstva, Prezime, Ime i Izdato od VS</b> popuniće se sama.
+        Vi proverite, dopunite ostalo i kliknete <b>SNIMI</b>.</p>
+
+      <div class="ob-kolone">
+        <div>
+          <h3>1. Kamerom</h3>
+          <p>Kliknite zeleno dugme <b>📷 Skeniraj QR kod</b> pored dugmeta SNIMI i prinesite uverenje kameri.</p>
+          <button type="button" class="p-dugme" onclick="demoSkenirajKamerom()">📷 Zatvori i skeniraj kamerom</button>
+
+          <h3>2. Ili nalepite tekst QR koda</h3>
+          <textarea id="qr-tekst" rows="6" placeholder="ELEKTRONSKO UVERENJE, SN…; IZDALA=…; …"></textarea>
+          <div class="p-red">
+            <button type="button" class="p-dugme" onclick="demoPopuni()">Popuni formu iz teksta</button>
+          </div>
+          <div id="p-poruka" class="p-poruka"></div>
+        </div>
+
+        <div>
+          <h3>Primeri uverenja za probu</h3>
+          <div id="primeri" class="primeri"></div>
+          <div class="qr-prikaz">
+            <div id="qr-slika"></div>
+            <div class="sitno" id="qr-opis"></div>
+          </div>
+          <button type="button" class="p-dugme sporedno" onclick="window.print()">🖨 Štampaj sve primere QR kodova</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ob-podnozje">
+      <label class="ob-kvacica"><input type="checkbox" id="ne-prikazuj"> Ne prikazuj više ovo obaveštenje</label>
+      <span class="sitno">Uvek dostupno preko „📋 Panel za prezentaciju“ gore.</span>
+      <button type="button" class="p-dugme" onclick="demoZatvoriObavestenje()">Zatvori</button>
+    </div>
+  </div>
+</div>
+
+<!-- Za štampu: svi primeri QR kodova -->
+<div id="stampa"></div>
+
+<!-- Demo dijalog posle SNIMI -->
+<div id="snimi-dijalog" class="snimi-dijalog" hidden>
+  <div class="snimi-prozor">
+    <h3 id="snimi-naslov">Snimanje…</h3>
+    <div id="snimi-poruka"></div>
+    <pre id="snimi-sadrzaj"></pre>
+    <p class="sitno">Snima se samo u lokalnu demo bazu (aimcs_qr_demo), ne u AIMCS.</p>
+    <button type="button" class="p-dugme" onclick="document.getElementById('snimi-dijalog').hidden = true">Zatvori</button>
+  </div>
+</div>
+
+<!--
+  Učitavanje ISTIH fajlova koje koristi Chrome ekstenzija (../extension/…).
+  Podrazumevano su ugrađeni u stranicu, pa demo radi i bez instalirane ekstenzije.
+  Sa ?ekstenzija=1 u adresi stranica NE učitava ugrađene skripte — dugme i kameru tada dodaje
+  instalirana ekstenzija (tako se testira sama ekstenzija; vidi README).
+-->
+<script>
+  (function () {
+    var ekstenzija = /[?&]ekstenzija=1/.test(location.search);
+    var osnova = '../extension/';
+    var fajlovi = ekstenzija
+      // panel za prezentaciju i dalje koristi parser/popunjavač, ali dugme i kameru daje ekstenzija
+      ? ['core/util.js', 'core/qr-parser.js', 'core/form-filler.js', 'forms/klanje.js']
+      : ['lib/jsQR.js', 'core/util.js', 'core/qr-parser.js', 'core/form-filler.js', 'core/ui.js',
+         'core/kamera.js', 'core/dijagnostika.js', 'forms/klanje.js', 'content.js'];
+    fajlovi.forEach(function (f) { document.write('<script src="' + osnova + f + '"><\/script>'); });
+    window.DEMO_REZIM_EKSTENZIJA = ekstenzija;
+  })();
+</script>
+<script src="lib/qrcode-generator.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
